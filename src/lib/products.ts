@@ -22,7 +22,7 @@ export function getProductImageUrl(path: string | null | undefined): string {
   if (path?.startsWith('http://') || path?.startsWith('https://')) return path
   // Local assets are served from the Vite base path on project Pages sites.
   if (path?.startsWith('/')) return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
-  if (!path || !supabaseUrl) return '/images/productos-diafanee.png'
+  if (!path || !supabaseUrl) return `${import.meta.env.BASE_URL}images/productos-diafanee.png`
   const encodedPath = path.split('/').map(encodeURIComponent).join('/')
   return `${supabaseUrl.replace(/\/$/, '')}/storage/v1/object/public/${PRODUCT_IMAGE_BUCKET}/${encodedPath}`
 }
