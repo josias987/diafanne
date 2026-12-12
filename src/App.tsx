@@ -612,7 +612,13 @@ function ProductDetails({ product, onClose }: { product: ProductCardData; onClos
 }
 
 function App() {
-  if (!window.location.pathname.startsWith('/admin')) return <PublicSite />
+  // GitHub Pages mantiene la ruta del repositorio delante de la ruta SPA.
+  const basePath = import.meta.env.BASE_URL.replace(/\/$/, '')
+  const routePath = window.location.pathname.startsWith(`${basePath}/`)
+    ? window.location.pathname.slice(basePath.length)
+    : window.location.pathname
+
+  if (!routePath.startsWith('/admin')) return <PublicSite />
   return (
     <Suspense fallback={<div className="admin-loading">Cargando panel privado…</div>}>
       <AdminApp />
