@@ -1,0 +1,1 @@
+-- Diafanee products are created through the private CMS after an admin account is enabled.

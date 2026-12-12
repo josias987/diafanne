@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #fbfcfa;
+  color: #1d2c29;
+  font-family: "Aptos", "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, a { font: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid #00816f; outline-offset: 4px; }
+::selection { background: #cbe3da; color: #123c34; }
