@@ -262,7 +262,7 @@ function PublicSite() {
       </header>
 
       {sectionContentReady ? (
-        <HomePageRenderer sections={visibleHomeSections} products={visibleProducts} onSelectProduct={setSelectedProduct} whatsappNumber={siteSettings.content.whatsapp_number} />
+        <HomePageRenderer sections={visibleHomeSections} products={visibleProducts} onSelectProduct={setSelectedProduct} whatsappNumber={siteSettings.content.whatsapp_number} contactEmail={siteSettings.content.contact_email} />
       ) : <main id="contenido">
         <section className="hero" aria-labelledby="hero-title">
           <motion.div
@@ -487,13 +487,13 @@ function PublicSite() {
           <Reveal className="how-to__heading">
             <p className="eyebrow"><span className="eyebrow__line" /> CÓMO PEDIR</p>
             <h2>Conoce la línea.<br /><em>Consulta con confianza.</em></h2>
-            <p>El sitio empieza como un espacio informativo. Los canales oficiales de consulta se incorporarán cuando Diafanee los defina.</p>
+            <p>Explora la línea y escríbenos por WhatsApp o correo si tienes alguna consulta.</p>
           </Reveal>
           <div className="how-to__steps">
             {[
               ['01', 'Explora', 'Conoce las referencias disponibles y sus fichas.'],
               ['02', 'Infórmate', 'Revisa finalidad, ingredientes y modo de uso.'],
-              ['03', 'Consulta', 'Escríbenos cuando estén habilitados los canales oficiales.'],
+              ['03', 'Consulta', 'Contáctanos por WhatsApp o correo para resolver tus consultas.'],
             ].map(([number, title, copy], index) => (
               <Reveal className="step" key={number} delay={index * 0.08}>
                 <span className="step__number">{number}</span>
@@ -533,9 +533,10 @@ function PublicSite() {
             <p className="eyebrow"><span className="eyebrow__line" /> ESTAMOS PARA AYUDARTE</p>
             <div className="contact__main">
               <h2>Hablemos de <em>Diafanee.</em></h2>
-              <p>Los canales oficiales de atención se agregarán antes de publicar el sitio.</p>
+              <p>Escríbenos por WhatsApp o correo. Estamos para ayudarte.</p>
+              {siteSettings.content.contact_email && <a className="contact__email" href={`mailto:${siteSettings.content.contact_email}`}>{siteSettings.content.contact_email}</a>}
             </div>
-            <a className="button button--light" href="https://wa.me/51969479360?text=Hola%2C%20quisiera%20conocer%20m%C3%A1s%20sobre%20los%20productos%20Diafanee" target="_blank" rel="noreferrer">Escribir por WhatsApp <ArrowUpRight size={17} /></a>
+            <a className="button button--light" href={`https://wa.me/${siteSettings.content.whatsapp_number}?text=Hola%2C%20quisiera%20conocer%20m%C3%A1s%20sobre%20los%20productos%20Diafanee`} target="_blank" rel="noreferrer">Escribir por WhatsApp <ArrowUpRight size={17} /></a>
           </div>
         </section>
       </main>}

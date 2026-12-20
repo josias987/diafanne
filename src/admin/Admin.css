@@ -124,6 +124,11 @@
 .page-builder__settings-grid input, .page-builder__add select, .admin-editor select { width: 100%; min-height: 41px; padding: 9px 11px; border: 1px solid #d7e3dc; border-radius: 4px; outline: 0; background: white; color: #1b3730; font: inherit; font-size: 12px; font-weight: 400; }
 .page-builder__settings-grid input:focus, .page-builder__add select:focus { border-color: #4b9a85; box-shadow: 0 0 0 3px rgba(8, 118, 102, .09); }
 .page-builder__settings-wide { grid-column: 1 / -1; }
+.page-builder__settings-subheading { padding-top: 5px; border-top: 1px solid #e7eee9; }
+.page-builder__settings-subheading h3 { margin: 13px 0 3px; color: #183a31; font-family: inherit; font-size: 13px; }
+.page-builder__settings-subheading p { margin: 0; color: #6c8279; font-size: 11px; font-weight: 400; }
+.page-builder__delete { color: #a33b3b; }
+.page-builder__delete:hover { border-color: #d79a9a; background: #fff4f4; color: #922d2d; }
 .page-builder__form-actions { display: flex; justify-content: flex-end; }
 .page-builder__section-heading--blocks { align-items: flex-start; }
 .page-builder__add { display: flex; align-items: center; gap: 8px; }

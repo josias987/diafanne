@@ -12,6 +12,7 @@ type Props = {
   products: PublicProductCardData[]
   onSelectProduct: (product: PublicProductCardData) => void
   whatsappNumber: string
+  contactEmail: string
 }
 
 function str(content: Record<string, unknown>, key: string, fallback = ''): string {
@@ -48,7 +49,7 @@ export function homeSectionAnchor(section: HomeSection, index: number, sections:
   return `section-${section.id}`
 }
 
-export default function HomePageRenderer({ sections, products, onSelectProduct, whatsappNumber }: Props) {
+export default function HomePageRenderer({ sections, products, onSelectProduct, whatsappNumber, contactEmail }: Props) {
   const reduceMotion = useReducedMotion()
   const [activeProductIndex, setActiveProductIndex] = useState(0)
 
@@ -170,7 +171,7 @@ export default function HomePageRenderer({ sections, products, onSelectProduct, 
         }
 
         if (section.section_type === 'contact') {
-          return <section className="contact" id={id} key={section.id}><div className="section-wrap contact__inner"><div className="contact__ornament"><Leaf size={32} strokeWidth={1} /></div><p className="eyebrow"><span className="eyebrow__line" /> {eyebrow}</p><div className="contact__main"><h2>{title} <em>{emphasis}</em></h2><p>{str(content, 'description')}</p></div><a className="button button--light" href={`https://wa.me/${whatsappNumber}?text=Hola%2C%20quisiera%20conocer%20m%C3%A1s%20sobre%20los%20productos%20Diafanee`} target="_blank" rel="noreferrer">{str(content, 'button_label', 'Contactar')} <ArrowUpRight size={17} /></a></div></section>
+          return <section className="contact" id={id} key={section.id}><div className="section-wrap contact__inner"><div className="contact__ornament"><Leaf size={32} strokeWidth={1} /></div><p className="eyebrow"><span className="eyebrow__line" /> {eyebrow}</p><div className="contact__main"><h2>{title} <em>{emphasis}</em></h2><p>{str(content, 'description')}</p>{contactEmail && <a className="contact__email" href={`mailto:${contactEmail}`}>{contactEmail}</a>}</div><a className="button button--light" href={`https://wa.me/${whatsappNumber}?text=Hola%2C%20quisiera%20conocer%20m%C3%A1s%20sobre%20los%20productos%20Diafanee`} target="_blank" rel="noreferrer">{str(content, 'button_label', 'Contactar')} <ArrowUpRight size={17} /></a></div></section>
         }
 
         if (section.section_type === 'text') {

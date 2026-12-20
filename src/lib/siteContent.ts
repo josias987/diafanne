@@ -22,6 +22,7 @@ export type SiteSettings = {
     brand_subtitle: string
     footer_tagline: string
     whatsapp_number: string
+    contact_email: string
     contact_label: string
     instagram_url: string
     tiktok_url: string
@@ -49,7 +50,8 @@ export const defaultSiteSettings: SiteSettings = {
     brand_name: 'DIAFANEE',
     brand_subtitle: 'DERMO SALUD',
     footer_tagline: 'Una marca serena. Una web que inspira confianza.',
-    whatsapp_number: '51969479360',
+    whatsapp_number: '51933329904',
+    contact_email: 'diafanee.dermosalud@gmail.com',
     contact_label: 'Contactar',
     instagram_url: 'https://www.instagram.com/p/Dg06N_5B7YP/',
     tiktok_url: 'https://www.tiktok.com/@diafanee.dermo.salud?_r=1&_t=ZN-9C9KgToOdPi',
@@ -92,7 +94,7 @@ export const defaultHomeSections: HomeSection[] = [
   },
   {
     id: 'default-contact', section_type: 'contact', internal_name: 'Contacto', is_visible: true, display_order: 9,
-    content: { eyebrow: 'ESTAMOS PARA AYUDARTE', title: 'Hablemos de', emphasis: 'Diafanee.', description: 'Los canales oficiales de atención se agregarán antes de publicar el sitio.', button_label: 'Escribir por WhatsApp' },
+    content: { eyebrow: 'ESTAMOS PARA AYUDARTE', title: 'Hablemos de', emphasis: 'Diafanee.', description: 'Escríbenos por WhatsApp o correo. Estamos para ayudarte.', button_label: 'Escribir por WhatsApp' },
   },
 ]
 
